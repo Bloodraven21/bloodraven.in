@@ -80,7 +80,7 @@ JSON-LD `sameAs`).
 **Deployment:** push to `main` → `.github/workflows/aws.yml` builds with Hugo, syncs `public/`
 to S3 (`ap-south-1`) and invalidates CloudFront. Secrets (`AWS_ACCESS_KEY_ID`,
 `AWS_SECRET_ACCESS_KEY`, `BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`) live in repo settings.
-The workflow pins `hugo-version: 0.154.5`; see `notes.txt` before upgrading Hugo.
+The workflow pins `hugo-version: 0.173.2`. Upgrade it deliberately, after testing that version locally.
 
 **Build output:** `public/` — committed to the repo and also the source for the S3 deploy.
 Rebuild with `hugo --gc --minify --cleanDestinationDir` so stale files do not get deployed.

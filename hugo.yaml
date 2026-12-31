@@ -9,7 +9,7 @@
 # actually live, so canonical URLs and feed titles do not change.
 
 baseURL: 'https://www.bloodraven.in/'
-languageCode: 'en-us'
+locale: 'en-us'
 title: 'Ishan Jain'
 publishDir: "public"
 

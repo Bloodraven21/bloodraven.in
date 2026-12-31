@@ -14,7 +14,7 @@
   {{- $js = $js | minify | fingerprint "sha256" -}}
 {{- end -}}
 <!DOCTYPE html>
-<html lang="{{ site.LanguageCode | default "en" }}" data-theme="dark">
+<html lang="{{ site.Language.Locale | default "en" }}" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

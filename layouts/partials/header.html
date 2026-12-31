@@ -30,7 +30,7 @@
       <span class="header-divider" aria-hidden="true"></span>
 
       <div class="header-actions">
-        {{- range where site.Data.social "primary" true }}
+        {{- range where hugo.Data.social "primary" true }}
         <a class="icon-btn" href="{{ .url }}" rel="me noopener" target="_blank"
            aria-label="{{ .name }} (opens in a new tab)">{{ partial "icon.html" .icon }}</a>
         {{- end }}

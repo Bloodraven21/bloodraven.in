@@ -3,7 +3,7 @@
 
 {{- $author := site.Params.author -}}
 {{- $sameAs := slice -}}
-{{- range site.Data.social }}{{ $sameAs = $sameAs | append .url }}{{ end -}}
+{{- range hugo.Data.social }}{{ $sameAs = $sameAs | append .url }}{{ end -}}
 
 {{- if .IsHome -}}
 {{- $person := dict

@@ -14,7 +14,7 @@
 {{- /* Description — existing front matter always wins over anything generated. */ -}}
 {{- $desc := "" -}}
 {{- with .Description }}{{ $desc = . }}{{ end -}}
-{{- if not $desc }}{{ with .Params.summary }}{{ $desc = . }}{{ end }}{{ end -}}
+{{- if not $desc }}{{ with .RawSummary }}{{ $desc = . }}{{ end }}{{ end -}}
 {{- if not $desc }}{{ if and (not .IsHome) .Content }}{{ $desc = .Summary }}{{ end }}{{ end -}}
 {{- if not $desc }}{{ $desc = site.Params.siteDescription }}{{ end -}}
 {{- $desc = $desc | plainify | htmlUnescape | replaceRE "\\s+" " " | chomp | truncate 200 -}}
@@ -55,7 +55,7 @@
 <meta name="twitter:title" content="{{ if .IsHome }}{{ $author }} — {{ site.Params.role }}{{ else }}{{ .Title }}{{ end }}">
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
-{{- with index (where site.Data.social "icon" "x") 0 }}
+{{- with index (where hugo.Data.social "icon" "x") 0 }}
 <meta name="twitter:creator" content="{{ replaceRE "^https://x\\.com/" "@" .url }}">
 {{- end }}
 
