@@ -2,7 +2,7 @@
 title: "New Year's resolutions for an interesting life"
 slug: resolutions-2027
 date: 2026-12-31T10:00:00+05:30
-draft: true
+draft: false
 ---
 
 - [ ] Become conversational in twelve subjects you currently know nothing about.
