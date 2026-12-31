@@ -9,7 +9,7 @@
     <link>{{ $section.Permalink }}</link>
     <description>Recent content in {{ $section.Title }} on {{ site.Title }}</description>
     <generator>Hugo</generator>
-    <language>{{ site.LanguageCode }}</language>
+    <language>{{ site.Language.Locale }}</language>
     <managingEditor>{{ site.Params.author }}</managingEditor>
     <webMaster>{{ site.Params.author }}</webMaster>
     {{- with $pages }}<lastBuildDate>{{ (index . 0).Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
