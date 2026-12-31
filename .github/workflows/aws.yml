@@ -11,7 +11,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.154.5'
       - name: Build
         run: hugo
       - name: Configure AWS credentials

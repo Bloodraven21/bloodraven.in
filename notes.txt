@@ -1,0 +1,32 @@
+TODO: update the website to the latest Hugo
+===========================================
+
+Why this exists
+  The deploy on 2026-12-31 failed because the workflow installed the latest
+  Hugo (v0.173.2), which has removed settings this site still uses.
+  Hugo is pinned to 0.154.5 in .github/workflows/aws.yml until these are fixed.
+
+Must fix (these stop the build on v0.173.2)
+  1. languageCode -> locale
+       hugo.yaml:12
+  2. site.LanguageCode -> site.Language.Locale
+       layouts/_default/baseof.html:17
+       layouts/index.blogsrss.xml:12
+  3. site.Data -> hugo.Data
+       layouts/partials/header.html:33
+       layouts/partials/social-links.html:10 and :22
+       layouts/partials/head/meta.html:58
+       layouts/partials/head/schema.html:6
+
+Should fix (only a warning for now)
+  4. .Params.summary -> .RawSummary
+       layouts/partials/head/meta.html:17
+
+Steps
+  - Make the changes above on a branch, using the new Hugo locally.
+  - Run: hugo --buildDrafts --destination /tmp/hugo-check
+    Fix any further errors it reports.
+  - Check the header, footer, /socials/, page metadata and the RSS feeds.
+  - Change hugo-version in .github/workflows/aws.yml to the version you tested.
+    Use an exact version, not 'latest', so new releases cannot break deploys.
+  - Update the Hugo version line in CLAUDE.md, then delete this file.
